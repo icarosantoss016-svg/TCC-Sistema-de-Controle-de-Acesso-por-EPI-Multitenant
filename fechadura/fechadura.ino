@@ -17,8 +17,8 @@
 #include <ESP32Servo.h>
 
 // 1. Configurações de Rede Wi-Fi (Utilizar rede 2.4GHz)
-const char* WIFI_SSID = "NEX-FIBRA-Santos";
-const char* WIFI_PASSWORD = "santos25";
+const char* WIFI_SSID = "";
+const char* WIFI_PASSWORD = "";
 
 // 2. Configurações do Broker MQTT (HiveMQ público, sem necessidade de login)
 const char* MQTT_BROKER = "broker.hivemq.com";
