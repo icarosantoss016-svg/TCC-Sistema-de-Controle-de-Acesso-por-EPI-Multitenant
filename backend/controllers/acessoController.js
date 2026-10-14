@@ -2,6 +2,7 @@ const Setor = require('../models/setor')
 const RegraEpi = require ('../models/regraEpi')
 const Empresa = require ('../models/empresa')
 const LogAcesso = require('../models/logAcesso')
+const fechaduraService = require('../services/fechaduraService')
 
 exports.verificarAcesso = async (req, res) => {
     try {
@@ -45,6 +46,10 @@ exports.verificarAcesso = async (req, res) => {
             status_acesso: status,
             itens_esquecidos: esquecidos
         })
+
+        if (status === 'PERMITIDO') {
+            fechaduraService.liberarFechadura()
+        }
 
         return res.status(200).json({
             mensagem: "Processado com sucesso",

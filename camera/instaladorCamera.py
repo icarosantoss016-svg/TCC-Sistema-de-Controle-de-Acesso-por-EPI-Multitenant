@@ -1,7 +1,8 @@
+import os
 import requests
 import subprocess
 
-URL_BASE = 'http://localhost:3000'
+URL_BASE = os.getenv('API_URL', 'https://tcc-sistema-de-controle-de-acesso-p-psi.vercel.app')
 
 print("=== INSTALADOR DE CÂMERA====\n")
 
