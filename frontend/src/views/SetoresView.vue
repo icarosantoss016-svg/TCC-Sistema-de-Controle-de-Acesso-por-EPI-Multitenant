@@ -150,12 +150,13 @@ const totalRegrasAtivas = computed(() => todasRegras.value.length)
 function obterIconeEpi(nome) {
   if (!nome) return ShieldCheck
   const n = nome.toLowerCase()
-  if (n.includes('capacete')) return HardHat
-  if (n.includes('luva')) return Hand
+  if (n.includes('capacete') || n.includes('helmet')) return HardHat
+  if (n.includes('luva') || n.includes('glove')) return Hand
   if (n.includes('óculos') || n.includes('oculos')) return Glasses
   if (n.includes('auricular') || n.includes('abafador') || n.includes('ouvido')) return Ear
   if (
     n.includes('colete') ||
+    n.includes('vest') ||
     n.includes('avental') ||
     n.includes('camisa') ||
     n.includes('uniforme')

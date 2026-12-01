@@ -16,22 +16,25 @@ const props = defineProps({
 const emit = defineEmits(['fechar', 'salvo'])
 const store = useStore()
 
-// Lista fixa dos 3 EPIs suportados no MVP pelo modelo treinado
+// Lista fixa dos 3 EPIs suportados no MVP pelo modelo treinado (chaves alinhadas às classes do best.pt)
 const episSuportados = [
   {
-    chave: 'capacete',
+    chave: 'helmet',
+    aliases: ['capacete'],
     nomeExibicao: 'Capacete de Segurança',
     descricao: 'Proteção craniana obrigatória.',
     icone: HardHat,
   },
   {
-    chave: 'luvas',
+    chave: 'gloves',
+    aliases: ['luva', 'luvas'],
     nomeExibicao: 'Luvas de Proteção',
     descricao: 'Proteção para as mãos e manuseio.',
     icone: Hand,
   },
   {
-    chave: 'colete',
+    chave: 'vest',
+    aliases: ['colete'],
     nomeExibicao: 'Colete Refletivo',
     descricao: 'Vestimenta de alta visibilidade.',
     icone: Shirt,
@@ -40,13 +43,20 @@ const episSuportados = [
 
 // Estado reativo dos switches
 const statusToggles = ref({
-  capacete: false,
-  luvas: false,
-  colete: false,
+  helmet: false,
+  gloves: false,
+  vest: false,
 })
 
 const carregando = ref(false)
 const erro = ref('')
+
+function regraCorrespondeAoEpi(regra, epi) {
+  const nomeEpi = regra.nome_Epi?.trim().toLowerCase() || ''
+  const nomeExibicao = regra.nome_exibicao?.trim().toLowerCase() || ''
+  const termos = [epi.chave, ...epi.aliases]
+  return termos.some((termo) => nomeEpi.includes(termo) || nomeExibicao.includes(termo))
+}
 
 // Obtém as regras atuais do setor a partir do Vuex
 const regrasAtuaisDoSetor = computed(() => {
@@ -63,23 +73,9 @@ watch(
       erro.value = ''
       const regras = regrasAtuaisDoSetor.value
 
-      statusToggles.value = {
-        capacete: regras.some(
-          (r) =>
-            r.nome_Epi?.toLowerCase().includes('capacete') ||
-            r.nome_exibicao?.toLowerCase().includes('capacete'),
-        ),
-        luvas: regras.some(
-          (r) =>
-            r.nome_Epi?.toLowerCase().includes('luva') ||
-            r.nome_exibicao?.toLowerCase().includes('luva'),
-        ),
-        colete: regras.some(
-          (r) =>
-            r.nome_Epi?.toLowerCase().includes('colete') ||
-            r.nome_exibicao?.toLowerCase().includes('colete'),
-        ),
-      }
+      statusToggles.value = Object.fromEntries(
+        episSuportados.map((epi) => [epi.chave, regras.some((r) => regraCorrespondeAoEpi(r, epi))]),
+      )
     }
   },
   { immediate: true },
@@ -104,28 +100,49 @@ async function aoSalvar() {
 
     for (const epi of episSuportados) {
       const estaAtivo = statusToggles.value[epi.chave]
-      const regraEncontrada = regrasExistentes.find(
-        (r) =>
-          r.nome_Epi?.toLowerCase().includes(epi.chave) ||
-          r.nome_exibicao?.toLowerCase().includes(epi.chave),
+      const regrasCorrespondentes = regrasExistentes.filter((r) => regraCorrespondeAoEpi(r, epi))
+      const regraExata = regrasCorrespondentes.find(
+        (r) => r.nome_Epi?.trim().toLowerCase() === epi.chave,
       )
 
-      if (estaAtivo && !regraEncontrada) {
-        // Criar regra de EPI vinculada ao setor
-        promises.push(
-          store.dispatch('regraEpi/criarRegraEpi', {
-            id_setor: props.setor.id_setor,
-            nome_Epi: epi.chave,
-            nome_exibicao: epi.nomeExibicao,
-          }),
-        )
-      } else if (!estaAtivo && regraEncontrada) {
-        // Remover regra desativada
-        promises.push(
-          store.dispatch('regraEpi/deletarRegraEpi', {
-            id_regra: regraEncontrada.id_regra,
-          }),
-        )
+      if (estaAtivo) {
+        if (!regraExata && regrasCorrespondentes.length > 0) {
+          // Migra regra legada (ex.: 'capacete' -> 'helmet') mantendo o registro único
+          const [regraParaAtualizar, ...duplicatas] = regrasCorrespondentes
+          promises.push(
+            store.dispatch('regraEpi/atualizarRegraEpi', {
+              id_regra: regraParaAtualizar.id_regra,
+              id_setor: props.setor.id_setor,
+              nome_Epi: epi.chave,
+              nome_exibicao: epi.nomeExibicao,
+            }),
+          )
+          for (const duplicata of duplicatas) {
+            promises.push(
+              store.dispatch('regraEpi/deletarRegraEpi', {
+                id_regra: duplicata.id_regra,
+              }),
+            )
+          }
+        } else if (!regraExata) {
+          // Criar regra de EPI vinculada ao setor
+          promises.push(
+            store.dispatch('regraEpi/criarRegraEpi', {
+              id_setor: props.setor.id_setor,
+              nome_Epi: epi.chave,
+              nome_exibicao: epi.nomeExibicao,
+            }),
+          )
+        }
+      } else if (regrasCorrespondentes.length > 0) {
+        // Remover regra(s) desativada(s)
+        for (const regra of regrasCorrespondentes) {
+          promises.push(
+            store.dispatch('regraEpi/deletarRegraEpi', {
+              id_regra: regra.id_regra,
+            }),
+          )
+        }
       }
     }
 

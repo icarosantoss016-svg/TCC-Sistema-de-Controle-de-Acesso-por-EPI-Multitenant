@@ -241,18 +241,18 @@ function obterItensAusentes(log) {
 function obterIconeEpi(nome) {
   if (!nome) return ShieldAlert
   const n = String(nome).toLowerCase()
-  if (n.includes('capacete')) return HardHat
-  if (n.includes('luva')) return Hand
-  if (n.includes('colete')) return Shirt
+  if (n.includes('capacete') || n.includes('helmet')) return HardHat
+  if (n.includes('luva') || n.includes('glove')) return Hand
+  if (n.includes('colete') || n.includes('vest')) return Shirt
   return ShieldAlert
 }
 
 function formatarNomeEpi(nome) {
   if (!nome) return 'Item não identificado'
   const n = String(nome).toLowerCase()
-  if (n.includes('capacete')) return 'Capacete'
-  if (n.includes('colete')) return 'Colete'
-  if (n.includes('luva')) return 'Luvas'
+  if (n.includes('capacete') || n.includes('helmet')) return 'Capacete'
+  if (n.includes('colete') || n.includes('vest')) return 'Colete'
+  if (n.includes('luva') || n.includes('glove')) return 'Luvas'
   return nome.charAt(0).toUpperCase() + nome.slice(1)
 }
 </script>
