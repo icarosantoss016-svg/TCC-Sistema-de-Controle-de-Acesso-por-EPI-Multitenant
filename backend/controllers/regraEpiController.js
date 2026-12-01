@@ -25,8 +25,8 @@ exports.criarRegraEpi = async (req,res)=>{
 
         const novaRegra = await RegraEpi.create({
             id_setor:setor.id_setor,
-            nome_Epi:nome_Epi,
-            nome_exibicao:nome_exibicao
+            nome_Epi:nome_Epi.trim(),
+            nome_exibicao:nome_exibicao.trim()
         })
 
         return res.status(201).json({mensagem:'Regra de EPI criada:', novaRegra})
@@ -97,8 +97,8 @@ exports.atualizarRegraEpi = async (req, res)=>{
         }
     
         await regra.update({
-            nome_Epi:nome_Epi,
-            nome_exibicao:nome_exibicao
+            nome_Epi:nome_Epi.trim(),
+            nome_exibicao:nome_exibicao.trim()
         })
     
         return res.status(201).json({mensagem:'Regra de EPI ataulizada com sucesso.',regra})

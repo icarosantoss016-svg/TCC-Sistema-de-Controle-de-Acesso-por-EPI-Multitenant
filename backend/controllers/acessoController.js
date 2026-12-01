@@ -29,13 +29,16 @@ exports.verificarAcesso = async (req, res) => {
         }
 
         const regrasDoSetor = setor.RegraEpis||[]
+        const itensDetectadosNormalizados = itens_detectados.map((item) =>
+            String(item).trim().toLowerCase()
+        )
 
         let esquecidos = []
 
         for (const regra of regrasDoSetor){
-            const epiExigido=regra.nome_Epi.toLowerCase()
+            const epiExigido = regra.nome_Epi.trim().toLowerCase()
             
-            if(!itens_detectados.includes(epiExigido)){
+            if(!itensDetectadosNormalizados.includes(epiExigido)){
                 esquecidos.push(regra.nome_exibicao)
             }
         }
