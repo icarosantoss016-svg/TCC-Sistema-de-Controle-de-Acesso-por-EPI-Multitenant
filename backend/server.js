@@ -11,6 +11,7 @@ const relatoriosRoutes = require('./routers/relatorioRoutes')
 const empresaRoutes = require('./routers/empresaRoutes')
 const regraEpiRoutes = require('./routers/regraEpiRoutes')
 const solicitacaoRoutes = require('./routers/solicitacaoRoutes')
+const ativarCameraRoutes = require('./routers/ativarCameraRoutes')
 const { criarEmpresaAdmin } = require('./controllers/empresaContoller')
 const { criarAdminPadrao } = require('./controllers/usuarioController')
 
@@ -31,6 +32,7 @@ app.use(relatoriosRoutes)
 app.use(empresaRoutes)
 app.use(regraEpiRoutes)
 app.use(solicitacaoRoutes)
+app.use(ativarCameraRoutes)
 
 sequelize
   .sync()
