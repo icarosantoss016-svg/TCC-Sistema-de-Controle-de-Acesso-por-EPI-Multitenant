@@ -58,7 +58,7 @@ const actions = {
 
       commit('SET_REGRA', resposta.data)
     } catch (error) {
-      console.error('Erroao buscar Regras de EPI:', error)
+      console.error('Erro ao buscar Regras de EPI:', error)
       commit('SET_ERROR', 'Não foi possível carregar as regras de EPI.')
     } finally {
       commit('SET_CARREGANDO', false)
@@ -98,7 +98,7 @@ const actions = {
       commit('UPDATE_REGRA', resposta.data)
     } catch (error) {
       console.error('Erro ao atualizar regra EPI:', error)
-      commit('SET_ERROR', 'Não possível ataulzar a regra de EPI.')
+      commit('SET_ERROR', 'Não foi possível atualizar a regra de EPI.')
     } finally {
       commit('SET_CARREGANDO', false)
     }
@@ -127,8 +127,8 @@ const actions = {
       const resposta = await api.get(`/api/buscarRegra/${regraEpi.id_regra}`)
       commit('SET_REGRA_SELECIONADA', resposta.data)
     } catch (error) {
-      console.error('Erro ao buscas regra de EPI:', error)
-      commit('SET_ERROR', 'Não foi possível buscar EPis')
+      console.error('Erro ao buscar regra de EPI:', error)
+      commit('SET_ERROR', 'Não foi possível buscar EPIs')
     } finally {
       commit('SET_CARREGANDO', false)
     }

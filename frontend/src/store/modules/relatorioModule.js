@@ -51,7 +51,7 @@ const actions = {
 
       commit('SET_LISTA_GERAL', resposta.data)
     } catch (error) {
-      console.error('Erro ao carregar a lista de geral de acessos.:', error)
+      console.error('Erro ao carregar a lista geral de acessos:', error)
       commit('SET_ERROR', 'Não foi possível carregar lista geral de acessos.')
     } finally {
       commit('SET_CARREGANDO', false)
@@ -66,7 +66,7 @@ const actions = {
       const resposta = await api.get('/api/relatorios/ranking-epis')
       commit('SET_RANKING_EPI', resposta.data)
     } catch (error) {
-      console.error('Erro ao buscar ranking de EPIs mais esqueicidos:', error)
+      console.error('Erro ao buscar ranking de EPIs mais esquecidos:', error)
       commit('SET_ERROR', 'Não foi possível carregar ranking de EPIs esquecidos.')
     } finally {
       commit('SET_CARREGANDO', false)
@@ -83,7 +83,7 @@ const actions = {
       commit('SET_RANKING_SETORES', resposta.data)
     } catch (error) {
       console.error('Erro ao buscar ranking de setores com mais infrações:', error)
-      commit('SET_ERROR', 'Não foi possível carregar setores comm mais infrações')
+      commit('SET_ERROR', 'Não foi possível carregar setores com mais infrações')
     } finally {
       commit('SET_CARREGANDO', false)
     }
@@ -99,7 +99,7 @@ const actions = {
       })
       commit('SET_RELATORIO_CICLO', resposta.data)
     } catch (error) {
-      console.error('Erro ao buscar realatório de ciclo:', error)
+      console.error('Erro ao buscar relatório de ciclo:', error)
       commit('SET_ERROR', 'Não foi possível carregar relatório de ciclo.')
     } finally {
       commit('SET_CARREGANDO', false)

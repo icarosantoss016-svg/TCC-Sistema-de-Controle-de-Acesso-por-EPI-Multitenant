@@ -92,8 +92,8 @@ const actions = {
       })
       commit('UPDATE_EMPRESA', resposta.data)
     } catch (error) {
-      console.error('Erro ao atualizar empesa:', error)
-      commit('SET_ERROR', 'Não foi possível atulizar empresa.')
+      console.error('Erro ao atualizar empresa:', error)
+      commit('SET_ERROR', 'Não foi possível atualizar empresa.')
     } finally {
       commit('SET_CARREGANDO', false)
     }

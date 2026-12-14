@@ -78,8 +78,8 @@ async function aoSalvar() {
 <template>
   <BaseModal :aberto="aberto" :titulo="tituloModal" @fechar="emit('fechar')">
     <form class="flex flex-col gap-4" @submit.prevent="aoSalvar">
-      <BaseInput v-model="nome" label="Nome da empresa" placeholder="Ex:Indústria XYZ Ltda" />
-      <BaseInput v-model="cnpj" label="CPNJ" placeholder="00.000.000/000-00" />
+      <BaseInput v-model="nome" label="Nome da empresa" placeholder="Ex: Indústria XYZ Ltda" />
+      <BaseInput v-model="cnpj" label="CNPJ" placeholder="00.000.000/0000-00" />
       <BaseInput v-model="ramo" label="Ramo de Atuação" placeholder="Fundição e Usinagem" />
 
       <p v-if="erro" class="text-caption text-danger">{{ erro }}</p>

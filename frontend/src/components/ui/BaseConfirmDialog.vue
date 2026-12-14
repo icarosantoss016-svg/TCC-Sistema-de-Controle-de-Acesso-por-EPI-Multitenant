@@ -6,7 +6,7 @@ defineProps({
   aberto: Boolean,
   titulo: {
     type: String,
-    default: 'Comfirma ação?',
+    default: 'Confirma ação?',
   },
   mensagem: String,
   carregando: {
@@ -19,7 +19,7 @@ const emit = defineEmits(['confirmar', 'cancelar'])
 </script>
 
 <template>
-  <BaseModal :aberto="aberto" titulo="titulo" @fechar="emit('cancelar')">
+  <BaseModal :aberto="aberto" :titulo="titulo" @fechar="emit('cancelar')">
     <p>{{ mensagem }}</p>
 
     <div class="flex gap-3 justify-end">

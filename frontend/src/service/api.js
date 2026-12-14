@@ -23,7 +23,7 @@ api.interceptors.response.use(
         const rotaLogin = error.config?.url?.includes('/login')
         
         if(error.response&&error.response.status ===401&&!rotaLogin){
-        console.warn('Sessão expirarda ou não autorizada. Faça login novamente.')
+        console.warn('Sessão expirada ou não autorizada. Faça login novamente.')
         localStorage.removeItem('token')
         localStorage.removeItem('usuario')
         window.location.href = '/login'            
